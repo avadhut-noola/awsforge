@@ -18,7 +18,7 @@ Enterprise-grade AWS Cognito authentication module for Node.js applications with
 ## Installation
 
 ```bash
-npm install awsforge
+npm install @ssktechnologies/awsforge
 ```
 
 ## Environment Configuration

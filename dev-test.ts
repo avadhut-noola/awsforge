@@ -27,14 +27,14 @@ console.log("Config loaded:", {
 // Test credentials
 const testUser = {
   username: "avadhutn",
-  password: "Welcome@123",
-  email: "avadhutn34523@ssktech.co.in",
+  password: "YOUR_PASSWORD",
+  email: "YOUR_EMAIL",
   customAttributes: {}
 };
 
 const existingUser = {
-  username: "avadhutn@ssktech.co.in",
-  password: "DeveloperAN#3690"
+  username: "YOUR_USERNAME",
+  password: "YOUR_PASSWORD"
 };
 
 // Global variables to store tokens for testing

@@ -9,8 +9,8 @@ async function testLogin() {
   try {
     const res = await cognitoService.loginUser({
 // These are test credentials, you can replace with yours
-      username: "avadhutn@ssktech.co.in",
-      password: "Welcome@123",
+      username: "YOUR_USERNAME",
+      password: "YOUR_Password",
     });
     
     console.log("Login successful:", res);

@@ -108,8 +108,8 @@ function testLogin() {
                 case 0:
                     _a.trys.push([0, 2, , 3]);
                     return [4 /*yield*/, (0, src_1.loginUser)({
-                            username: "avadhutn@ssktech.co.in",
-                            password: "Welcome@123",
+                            username: "YOUR_EMAIL",
+                            password: "YOUR_PASSWORD",
                         })];
                 case 1:
                     res = _a.sent();

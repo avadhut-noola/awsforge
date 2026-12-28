@@ -459,8 +459,6 @@ export class CognitoService {
   async registerUser(registrationData: UserRegistrationData) {
     try {
       const userAttributes = this.buildUserAttributes(registrationData, false);
-      
-      console.log('Registering user with attributes:', userAttributes);
 
       const secretHash = this.generateSecretHash(registrationData.email);
       

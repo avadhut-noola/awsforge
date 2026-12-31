@@ -1,5 +1,7 @@
 # AWSForge
 
+[![npm version](https://img.shields.io/npm/v/@ssktechnologies/awsforge.svg)](https://www.npmjs.com/package/@ssktechnologies/awsforge)
+
 Enterprise-grade AWS Cognito authentication module for Node.js applications with TypeScript support.
 
 ## Features
@@ -50,7 +52,7 @@ AWSForge offers multiple ways to use the library based on your preferences:
 The simplest way to get started with a functional approach:
 
 ```typescript
-import createCognito from 'awsforge';
+import createCognito from '@ssktechnologies/awsforge';
 
 const cognito = createCognito({
   region: process.env.AWS_REGION,
@@ -80,7 +82,7 @@ const loginResult = await cognito.login({
 For a more structured approach:
 
 ```typescript
-import { AWSForge } from 'awsforge';
+import { AWSForge } from '@ssktechnologies/awsforge';
 
 const aws = new AWSForge({
   region: process.env.AWS_REGION,
@@ -105,7 +107,7 @@ const tokens = aws.utils.extractTokens(loginResult);
 For full control and advanced configurations:
 
 ```typescript
-import { CognitoService, CognitoConfigs } from 'awsforge';
+import { CognitoService, CognitoConfigs } from '@ssktechnologies/awsforge';
 
 // Initialize with custom attributes
 const cognito = new CognitoService(
@@ -418,7 +420,7 @@ const response = await cognito.respondToNewPasswordChallenge({
 ### Functional API Configuration
 
 ```typescript
-import createCognito from 'awsforge';
+import createCognito from '@ssktechnologies/awsforge';
 
 // Basic configuration
 const cognito = createCognito({
@@ -435,7 +437,7 @@ const { minimal, withCustomAttributes, permissive } = cognito.configs;
 ### Class-based API Configuration
 
 ```typescript
-import { AWSForge } from 'awsforge';
+import { AWSForge } from '@ssktechnologies/awsforge';
 
 const aws = new AWSForge({
   region: process.env.AWS_REGION,
@@ -454,7 +456,7 @@ const configs = AWSForge.configs;
 No custom attributes allowed:
 
 ```typescript
-import { CognitoService, CognitoConfigs } from 'awsforge';
+import { CognitoService, CognitoConfigs } from '@ssktechnologies/awsforge';
 
 const cognito = new CognitoService(
   CognitoConfigs.minimal({
@@ -489,9 +491,9 @@ const cognito = new CognitoService(
 Extract tokens from login response:
 
 ```typescript
-import { extractTokens } from 'awsforge';
+import { extractTokens } from '@ssktechnologies/awsforge';
 // or
-import createCognito from 'awsforge';
+import createCognito from '@ssktechnologies/awsforge';
 const cognito = createCognito(config);
 
 // Direct import
@@ -513,18 +515,18 @@ console.log('Refresh Token:', tokens.refreshToken);
 
 ### Default Import (Functional API)
 ```typescript
-import createCognito from 'awsforge';
+import createCognito from '@ssktechnologies/awsforge';
 const cognito = createCognito(config);
 ```
 
 ### Named Imports
 ```typescript
-import { AWSForge, CognitoService, CognitoConfigs, extractTokens } from 'awsforge';
+import { AWSForge, CognitoService, CognitoConfigs, extractTokens } from '@ssktechnologies/awsforge';
 ```
 
 ### Mixed Imports
 ```typescript
-import createCognito, { AWSForge, extractTokens } from 'awsforge';
+import createCognito, { AWSForge, extractTokens } from '@ssktechnologies/awsforge';
 ```
 
 ### Type Imports
@@ -539,7 +541,7 @@ import type {
   UserProfile,
   ChangePasswordData,
   ConfirmForgotPasswordData
-} from 'awsforge';
+} from '@ssktechnologies/awsforge';
 ```
 
 ## Error Handling
@@ -566,14 +568,14 @@ try {
 
 **Before:**
 ```typescript
-import { CognitoService, CognitoConfigs } from 'awsforge';
+import { CognitoService, CognitoConfigs } from '@ssktechnologies/awsforge';
 const cognito = new CognitoService(CognitoConfigs.minimal(config));
 await cognito.registerUser(userData);
 ```
 
 **After:**
 ```typescript
-import createCognito from 'awsforge';
+import createCognito from '@ssktechnologies/awsforge';
 const cognito = createCognito(config);
 await cognito.register(userData);
 ```
@@ -582,14 +584,14 @@ await cognito.register(userData);
 
 **Before:**
 ```typescript
-import { CognitoService } from 'awsforge';
+import { CognitoService } from '@ssktechnologies/awsforge';
 const cognito = new CognitoService(config);
 await cognito.registerUser(userData);
 ```
 
 **After:**
 ```typescript
-import { AWSForge } from 'awsforge';
+import { AWSForge } from '@ssktechnologies/awsforge';
 const aws = new AWSForge(config);
 await aws.cognito.register(userData);
 ```

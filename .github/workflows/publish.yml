@@ -4,19 +4,14 @@ on:
   push:
     tags:
       - 'v*'
-  # Manual run: publishes the current version to GitHub Packages only.
-  workflow_dispatch:
 
 permissions:
+  id-token: write
   contents: read
 
 jobs:
   publish:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -26,24 +21,3 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm publish --access public
-
-  publish-github-packages:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@avadhut-noola'
-          package-manager-cache: false
-      - run: npm ci
-      # GitHub Packages requires the scope to match the repository owner.
-      # This rename exists only inside this job; npmjs keeps @ssktechnologies/awsforge.
-      - run: npm pkg set name=@avadhut-noola/awsforge
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
